@@ -1,49 +1,7 @@
-import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
+import '@fontsource-variable/inter'
+import '@fontsource-variable/noto-sans-sc'
 import './globals.css'
-
-export const metadata: Metadata = {
-  title: 'v0 App',
-  description: 'Created with v0',
-  generator: 'v0.app',
-  icons: {
-    icon: [
-      {
-        url: '/icon-light-32x32.png',
-        media: '(prefers-color-scheme: light)',
-      },
-      {
-        url: '/icon-dark-32x32.png',
-        media: '(prefers-color-scheme: dark)',
-      },
-      {
-        url: '/icon.svg',
-        type: 'image/svg+xml',
-      },
-    ],
-    apple: '/apple-icon.png',
-  },
-}
-
-export const viewport: Viewport = {
-  colorScheme: 'light dark',
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: 'white' },
-    { media: '(prefers-color-scheme: dark)', color: 'black' },
-  ],
-}
-
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode
-}>) {
-  return (
-    <html lang="en">
-      <body className="antialiased">
-        {children}
-        {process.env.NODE_ENV === 'production' && <Analytics />}
-      </body>
-    </html>
-  )
-}
+export const metadata: Metadata = {title:'mlnay · 慕岚奈｜建筑师的出海手记',description:'一个爱爬山的建筑师，从 VPS、VPN 和 X 开始记录出海准备。免费指南和小工具，无需登录。',alternates:{canonical:'https://mlnay.com'}}
+export const viewport: Viewport = {themeColor:'#F5F0E6',colorScheme:'light'}
+export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="zh-CN" className="bg-background"><body className="font-sans antialiased">{children}</body></html>}
