@@ -4,14 +4,14 @@ import { ArrowUpRight, MapPin, Wrench } from 'lucide-react'
 import { articles, blog, board, vps } from '@/lib/catalog'
 import { Out } from './site-shell'
 
-type Plan = { providerCN:string; planName:string; locationCN:string; priceMonthlyCNY:number; affiliateLink:string; isFeatured:boolean; inStock:boolean }
+type Plan = { providerCN:string; planName:string; locationCN:string; priceOriginal:string; priceMonthlyCNY:number; affiliateLink:string; isFeatured:boolean; inStock:boolean }
 type Feed = { plans:Plan[]; checked:string }
 
-const picks = ['搬瓦工','DMIT','V.PS']
+const picks:[string,string][] = [['搬瓦工','E-Commerce VPS · 3C/2G/40G'],['DMIT','LAX.AS3.Pro.Pocket'],['V.PS','San Jose Essential']]
 const fallback: Feed = {
   checked:'2026-12-07',
-  plans:[['搬瓦工','E-Commerce VPS · 3C/2G/40G','多机房',200.1,'https://bwh81.net/aff.php?aff=85847&pid=88'],['DMIT','HKG.AS3.Pro.TINY','香港',266.2,'https://www.dmit.io/aff.php?aff=30071&pid=265'],['V.PS','Tokyo Gen2 Flash','日本-东京',431.6,'https://aff.af/8T9R']]
-    .map(([p,n,l,v,a])=>({providerCN:String(p),planName:String(n),locationCN:String(l),priceMonthlyCNY:Number(v),affiliateLink:String(a),isFeatured:true,inStock:true})),
+  plans:[['搬瓦工','E-Commerce VPS · 3C/2G/40G','多机房','$89.99/季',200.1,'https://bwh81.net/aff.php?aff=85847&pid=88'],['DMIT','LAX.AS3.Pro.Pocket','美国-洛杉矶','$17.90/月',119.4,'https://www.dmit.io/aff.php?aff=30071&pid=254'],['V.PS','San Jose Essential','美国-圣何塞','€9.95/月',71.6,'https://aff.af/8TLR']]
+    .map(([p,n,l,o,v,a])=>({providerCN:String(p),planName:String(n),locationCN:String(l),priceOriginal:String(o),priceMonthlyCNY:Number(v),affiliateLink:String(a),isFeatured:true,inStock:true})),
 }
 
 async function load(url:string):Promise<Feed>{
@@ -19,7 +19,7 @@ async function load(url:string):Promise<Feed>{
   if(!r.ok) throw Error()
   const { plans } = await r.json()
   if(!Array.isArray(plans)) throw Error()
-  const valid = plans.filter((p:Plan)=>typeof p?.providerCN==='string'&&typeof p.planName==='string'&&typeof p.locationCN==='string'&&Number.isFinite(p.priceMonthlyCNY)&&/^https:\/\//i.test(p.affiliateLink))
+  const valid = plans.filter((p:Plan)=>typeof p?.providerCN==='string'&&typeof p.planName==='string'&&typeof p.locationCN==='string'&&typeof p.priceOriginal==='string'&&Number.isFinite(p.priceMonthlyCNY)&&/^https:\/\//i.test(p.affiliateLink))
   return { plans:valid, checked:new Date().toISOString().slice(0,10) }
 }
 
@@ -33,7 +33,7 @@ function PriceTag({p,checked}:{p:Plan;checked:string}){
     <h4>{p.planName}</h4>
     <p className="where"><MapPin aria-hidden="true"/>{p.locationCN}</p>
     <div className="tag-deal">
-      <p className="price">约 <b>¥{Math.round(p.priceMonthlyCNY)}</b>/月</p>
+      <p className="price"><b>{p.priceOriginal}</b><span className="price-cny">约 ¥{Math.round(p.priceMonthlyCNY)}/月</span></p>
       <Out href={p.affiliateLink} className="btn small">去官网看看 <ArrowUpRight aria-hidden="true"/></Out>
     </div>
     <p className="tag-fine">核价 {checked} · 续费与库存以官网为准</p>
@@ -57,7 +57,7 @@ function Conditions({feed}:{feed:Feed}){
 }
 
 function Toolbox({feed}:{feed:Feed}){
-  const selected = picks.flatMap(n=>feed.plans.find(p=>p.providerCN===n&&p.inStock)??feed.plans.find(p=>p.providerCN===n)??[])
+  const selected = picks.flatMap(([provider,name])=>feed.plans.find(p=>p.providerCN===provider&&p.planName===name)??[])
   return <section className="leg" id="toolbox">
     <LegHead n="02" alt="1,600m" title="工具方窗" en="TOOLBOX"/>
     <div className="windows">
