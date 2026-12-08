@@ -1,7 +1,7 @@
 @import 'tailwindcss';
 
 :root{
-  --paper:#ECE6D6;
+  --paper:#F8F4EA;
   --ink:#1D2620;
   --green:#2F5D43;
   --deep:#1C3B2A;
@@ -9,7 +9,7 @@
   --muted:color-mix(in srgb,var(--ink) 74%,var(--paper));
   --line:color-mix(in srgb,var(--ink) 18%,var(--paper));
   --sheet:color-mix(in srgb,var(--green) 5%,var(--paper));
-  --grid:#D6CCB0;
+  --grid:#E8E0CC;
   --glass:color-mix(in srgb,var(--paper) 58%,transparent);
   --glass-soft:color-mix(in srgb,var(--paper) 35%,transparent);
   --radius:10px;
@@ -61,7 +61,6 @@ nav svg{width:14px;height:14px}
 .eyebrow svg{width:15px;height:15px}
 .eyebrow span{opacity:.5}
 .hero h1{font-family:var(--font-serif);font-weight:700;font-size:clamp(32px,9.6vw,60px);line-height:1.1;letter-spacing:-.018em;text-wrap:balance;overflow-wrap:break-word}
-.hero h1 strong{font-weight:900;color:var(--amber);text-decoration:underline;text-decoration-thickness:.09em;text-underline-offset:.12em;text-decoration-color:color-mix(in srgb,var(--amber) 55%,transparent)}
 .hero h1 em{font-style:italic;color:var(--green)}
 .subtitle{font-size:17px;line-height:1.55;color:var(--ink);font-weight:700}
 .subtitle mark{color:inherit;background:linear-gradient(transparent 52%,color-mix(in srgb,#7FB08A 45%,transparent) 52%, color-mix(in srgb,#7FB08A 45%,transparent) 92%,transparent 92%);padding-inline:2px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
