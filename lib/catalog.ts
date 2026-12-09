@@ -1,8 +1,8 @@
 export const blog = 'https://blog.mlnay.com', vps = 'https://vps.mlnay.com'
 export const articles = [
-  { title:'为什么我只推荐这三款 VPS', summary:'第二篇手记：四条选型标准，和缺货时先买哪款的打法。', href:blog+'/blog/why-three-vps' },
+  { title:'肉身尚未启程，数字工地已经开工', summary:'手记 01：为什么先搭脚手架，以及三种联通海外的方案。', href:blog+'/blog/first-field-note' },
+  { title:'为什么我只推荐这三款 VPS', summary:'手记 02：四条选型标准，和缺货时先买哪款的打法。', href:blog+'/blog/why-three-vps' },
   { title:'出海三件套之二：境外手机号', summary:'手记 03：Club SIM 与 ENC 怎么选，保号和自动续费的坑。', href:blog+'/blog/overseas-phone-number' },
-  { title:'肉身尚未启程，数字工地已经开工', summary:'第一篇手记：为什么先搭脚手架，以及三种联通海外的方案。', href:blog+'/blog/first-field-note' },
   { title:'新手怎么选 VPS：下单前的五步功课', summary:'从用途和地区开始，再核对线路、配置和预算。', href:blog+'/blog/how-to-choose-vps' },
   { title:'读懂线路标记：CN2 GIA、9929 与 CMIN2', summary:'把套餐说明里的线路缩写逐个拆开看。', href:blog+'/blog/china-telecom-routes-cn2-gia-9929-cmin2' },
   { title:'热门 VPS 补货时，下单前必查的 8 件事', summary:'等到补货，先别急着付款。对照清单再做决定。', href:blog+'/blog/vps-restock-checklist' },
