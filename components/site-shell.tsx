@@ -13,7 +13,7 @@ export function Hero(){return <section className="hero" aria-labelledby="headlin
   <h1 lang="en" id="headline" className="font-serif">A digital nomad who doesn&apos;t hike is not a <em>good architect.</em></h1>
   <p className="subtitle font-serif">别人出海先订机票，<mark>我先搭脚手架。</mark></p>
   <p className="intro">我是慕岚奈，架构师，热爱山野。经手过大量方案，熟稔架构的取舍与风险。属于我的数字出海版图，仍在持续建造。这里就是施工现场。开源工具免费，规则从零搭建，安全帽请自备。</p>
-  <div className="actions"><a href="#supplies" className="btn primary">去营地补给<ArrowRight/></a><Out href={articles[1].href} className="btn">从第一篇手记开始<ArrowUpRight/></Out></div></div>
+  <div className="actions"><a href="#supplies" className="btn primary">去营地补给<ArrowRight/></a><Out href={articles[0].href} className="btn">从第一篇手记开始<ArrowUpRight/></Out></div></div>
   <figure className="window"><div className="window-rim"><img src="/window.jpg" width="900" height="900" alt="星光下的雪山主峰与层层森林，像从营地的方窗向外望去" fetchPriority="high"/></div><figcaption><Mountain/> 营地向外看的第一扇窗 <span>FIG. 01</span></figcaption></figure>
   <div className="logbar"><div className="progress"><label htmlFor="departure">出海进度 <b>12%</b></label><progress id="departure" value="12" max="100"/><small>机票未买，服务器先行。</small></div><div className="stats"><span><Server/><b>82</b> 款 VPS 在监控</span><span><BookOpen/><b>4</b> 篇出海指南</span><span><Sprout/>全部工具免费</span></div></div>
 </section>}
