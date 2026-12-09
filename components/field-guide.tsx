@@ -45,7 +45,7 @@ function Conditions({feed}:{feed:Feed}){
   const rows = [
     ['库存', `监控中的套餐，当前 ${inStock} 款有货，每 30 分钟刷新一次。`],
     ['核价', `最近一次核价：${feed.checked}。`],
-    ['施工', 'X 工具已从图纸阶段进入施工中。'],
+    ['施工', 'X 工具已建成上线，六件小工具免费无需登录。'],
   ]
   return <section className="leg">
     <LegHead n="01" alt="800m" title="今日山况" en="CONDITIONS"/>
