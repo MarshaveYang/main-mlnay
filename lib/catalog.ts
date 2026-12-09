@@ -1,4 +1,4 @@
-export const blog = 'https://blog.mlnay.com', vps = 'https://vps.mlnay.com'
+export const blog = 'https://blog.mlnay.com', vps = 'https://vps.mlnay.com', x = 'https://x.mlnay.com'
 export const articles = [
   { title:'肉身尚未启程，数字工地已经开工', summary:'手记 01：为什么先搭脚手架，以及三种联通海外的方案。', href:blog+'/blog/first-field-note' },
   { title:'为什么我只推荐这三款 VPS', summary:'手记 02：四条选型标准，和缺货时先买哪款的打法。', href:blog+'/blog/why-three-vps' },
@@ -13,9 +13,7 @@ export const board: { stage:string; code:string; items:BoardItem[] }[] = [
   { stage:'已建成', code:'BUILT', items:[
     { name:'出海博客', note:'踩过的坑写成能照着做的手记。', href:blog },
     { name:'VPS 精选', note:'海外远程工作、建站与开发用的服务器补给。', href:vps },
-  ]},
-  { stage:'施工中', code:'IN PROGRESS', items:[
-    { name:'X 工具', note:'整理你自己有权保存和再创作的公开内容，请尊重原作者版权与平台规则。', parts:['内容存档','长文拆帖','草稿改写'] },
+    { name:'X 工具', note:'视频下载、蓝V海报、图片水印、AI 改写、账号速览、限流检查，免费无需登录。请尊重原作者版权与平台规则。', href:x, parts:['视频下载','蓝V海报','AI 改写'] },
   ]},
   { stage:'图纸阶段', code:'DRAWING', items:[
     { name:'轨迹画圈', note:'文明抢地盘——跑一圈，圈里的地暂时归你；别人跑得更勤，地就易主。不用拆迁，没有补偿。' },
