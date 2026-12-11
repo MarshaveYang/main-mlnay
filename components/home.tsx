@@ -135,15 +135,15 @@ function ServerCamp() {
       </div>
       <p className="fine">核价 {feed.checked} · 续费与库存以官网为准</p>
       <p className="fine">含推荐链接，价格不变。</p>
-      <ul className="rows">
-        <ArticleRow tag="配套手记" title={notes[1].title} sub="YANG" href={notes[1].href} />
-        <ArticleRow tag="配套基线" title={baselines[0].title} sub="Muse" href={baselines[0].href} />
-      </ul>
       <Out href={vps} className="btn primary">监控 VPS 库存<ArrowRight /></Out>
       <p className="btn-note">
         热门套餐经常缺货，慕岚奈做了库存监控。
         <span className="warn">补货时别急着付款，先看续费价，再看退款规则。</span>
       </p>
+      <ul className="rows">
+        <ArticleRow tag="配套手记" title={notes[1].title} sub="YANG" href={notes[1].href} />
+        <ArticleRow tag="配套基线" title={baselines[0].title} sub="Muse" href={baselines[0].href} />
+      </ul>
     </Camp>
   )
 }
@@ -269,10 +269,12 @@ export default function Home() {
         <Camp id="camp2" no="二号" alt="1500" name="X 平台"
           reason="有了服务器，先去全球最大的社交与新闻平台获取信息。">
           <div className="cards">
-            <TextCard label="平台 · 六件免费工具" title="X 平台"
+            <TextCard label="X 平台 · 本站工具" title="X 平台免费工具"
               desc="视频下载 · 蓝V海报 · 图片水印 · AI 改写 · 账号速览 · 限流检查"
-              href={x} status={{ text: '已上线' }} metaLeft="x.mlnay.com" go="打开" />
+              status={{ text: '已上线' }} metaLeft="x.mlnay.com" />
           </div>
+          <Out href={x} className="btn primary">免费 X 工具<ArrowRight /></Out>
+          <p className="btn-note">六件工具免费、无需登录，慕岚奈自己也在用。</p>
           <ul className="rows">
             <PendingRow tag="配套手记" title="X 平台手记" />
             <PendingRow tag="配套基线" title="X 平台基线文档" />
