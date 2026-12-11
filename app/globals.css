@@ -59,12 +59,12 @@ main.climb::before{content:'';position:absolute;left:12px;top:24px;bottom:24px;w
 
 /* 路线总览：竖排纯导航 */
 .route-kicker{margin-top:40px}
-.route{display:flex;justify-content:space-between;margin:20px 0 8px;padding:0;list-style:none;position:relative}
+.route{display:flex;flex-wrap:nowrap;justify-content:space-between;margin:20px 0 8px;padding:0;list-style:none;position:relative}
 .route::before{content:'';position:absolute;top:4px;left:12px;right:12px;border-top:1px solid var(--line)}
-.route a{display:flex;flex-direction:column;align-items:center;gap:10px;text-decoration:none;padding:0 2px;min-width:40px}
+.route a{display:flex;flex:1 1 0;min-width:0;flex-direction:column;align-items:center;gap:10px;text-decoration:none;padding:0 2px}
 .route .dot{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--muted);background:var(--bg);position:relative;z-index:1}
 .route .goal .dot{background:var(--accent);border-color:var(--accent)}
-.route .vtext{writing-mode:vertical-rl;font-size:14px;font-weight:500;letter-spacing:.16em;color:var(--ink)}
+.route .vtext{writing-mode:vertical-rl;white-space:nowrap;font-size:14px;font-weight:500;letter-spacing:.16em;color:var(--ink)}
 .route a:hover .vtext{color:var(--accent)}
 
 /* 分段 */
