@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react'
 import useSWR from 'swr'
 import {
-  ArrowRight, ArrowUpRight, BookOpen, ChevronRight, Flag, Layers, Moon, Route, Sun,
+  ArrowRight, ArrowUpRight, BookOpen, ChevronRight, Flag, Layers, Moon, Mountain, Route, Sun, Wrench,
 } from 'lucide-react'
 import { baselines, blog, notes, vps, x } from '@/lib/catalog'
 
@@ -35,16 +35,18 @@ function ThemeToggle() {
 
 /* ---------- 卡片文字 ---------- */
 type CardProps = {
-  label: string; title: string; desc: string; href?: string
+  label?: string; title: string; desc: string; href?: string
   status?: { text: string; out?: boolean }
   metaLeft?: React.ReactNode; go?: string; dim?: boolean
 }
 function TextCard({ label, title, desc, href, status, metaLeft, go, dim }: CardProps) {
   const body = <>
-    <div className="label">
-      <span>{label}</span>
-      {status && <span className={status.out ? 'status out' : 'status'}><i />{status.text}</span>}
-    </div>
+    {(label || status) && (
+      <div className="label">
+        <span>{label}</span>
+        {status && <span className={status.out ? 'status out' : 'status'}><i />{status.text}</span>}
+      </div>
+    )}
     <h3>{title}</h3>
     <p className="desc">{desc}</p>
     {(metaLeft || go) && (
@@ -54,7 +56,7 @@ function TextCard({ label, title, desc, href, status, metaLeft, go, dim }: CardP
       </div>
     )}
   </>
-  const cls = dim ? 'card dim' : 'card'
+  const cls = ['card', dim && 'dim', !label && !metaLeft && !go && 'compact'].filter(Boolean).join(' ')
   return href
     ? <Out href={href} className={cls}>{body}</Out>
     : <article className={cls}>{body}</article>
@@ -72,6 +74,19 @@ function ArticleRow({ tag, title, sub, href }: { tag: string; title: string; sub
 const PendingRow = ({ tag, title }: { tag: string; title: string }) =>
   <ArticleRow tag={tag} title={title} sub="没来呢" />
 
+/* ---------- 行式推荐：左名称+说明，右浅色按钮（外部/推荐链接） ---------- */
+function BrandRow({ name, desc, href }: { name: string; desc: string; href: string }) {
+  return (
+    <div className="brand-row">
+      <div className="brand-main">
+        <h3>{name}</h3>
+        <p className="desc">{desc}</p>
+      </div>
+      <Out href={href} className="btn light">去官网<ArrowUpRight /></Out>
+    </div>
+  )
+}
+
 /* ---------- 营地骨架 ---------- */
 function Camp({ id, no, alt, name, reason, children }: {
   id: string; no: string; alt: string; name: string; reason: string; children: React.ReactNode
@@ -79,7 +94,7 @@ function Camp({ id, no, alt, name, reason, children }: {
   return (
     <section className="block" id={id} data-alt={alt} data-name={`${no}营地`}>
       <p className="kicker">{no}营地 · 海拔 {Number(alt).toLocaleString()} 米</p>
-      <h2>{name}</h2>
+      <h2 className="camp-title"><span className="climb-dot" aria-hidden="true" />{name}</h2>
       <p className="reason">{reason}</p>
       {children}
     </section>
@@ -136,10 +151,7 @@ function ServerCamp() {
       <p className="fine">核价 {feed.checked} · 续费与库存以官网为准</p>
       <p className="fine">含推荐链接，价格不变。</p>
       <Out href={vps} className="btn primary">监控 VPS 库存<ArrowRight /></Out>
-      <p className="btn-note">
-        热门套餐经常缺货，慕岚奈做了库存监控。
-        <span className="warn">补货时别急着付款，先看续费价，再看退款规则。</span>
-      </p>
+      <p className="btn-note">热门套餐经常缺货，慕岚奈做了库存监控。</p>
       <ul className="rows">
         <ArticleRow tag="配套手记" title={notes[1].title} sub="YANG" href={notes[1].href} />
         <ArticleRow tag="配套基线" title={baselines[0].title} sub="Muse" href={baselines[0].href} />
@@ -161,7 +173,7 @@ const stations = [
 const tabs = [
   { label: '路线', href: '#route', icon: Route, match: ['route'] },
   { label: '知识库', href: '#basecamp', icon: BookOpen, match: ['basecamp'] },
-  { label: '脚手架', href: '#camp1', icon: Layers, match: ['camp1', 'camp2', 'camp3', 'camp4', 'camp5'] },
+  { label: '脚手架', href: '#scaffold', icon: Layers, match: ['camp1', 'camp2', 'camp3', 'camp4', 'camp5'] },
   { label: '关于', href: '#about', icon: Flag, match: ['about'] },
 ]
 
@@ -218,11 +230,22 @@ function BottomBar() {
 
 /* ---------- 页面 ---------- */
 export default function Home() {
+  useEffect(() => {
+    const dots = Array.from(document.querySelectorAll('.climb-dot'))
+    const onScroll = () => {
+      const probe = window.innerHeight * 0.4
+      dots.forEach(d => d.classList.toggle('reached', d.getBoundingClientRect().top <= probe))
+    }
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => { window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll) }
+  }, [])
   return (
     <>
       <header className="topbar">
         <div className="wrap topbar-in">
-          <a href="#route" className="brand">
+          <a href="#top" className="brand">
             <img src="/logo-mark.png" width="28" height="28" alt="" />
             <b>mlnay</b><span>· 慕岚奈</span>
           </a>
@@ -230,12 +253,13 @@ export default function Home() {
         </div>
       </header>
 
-      <main className="wrap">
-        <section className="hero" id="route">
+      <main className="wrap climb">
+        <section className="hero" id="top">
           <img className="hero-img" src="/window.jpg" width="900" height="534"
             alt="星光下的雪山主峰与层层森林，像从营地的方窗向外望去" fetchPriority="high" />
           <h1>别人出海先订机票，<br /><em>我先搭脚手架。</em></h1>
           <p className="sub">免费的出海知识库与脚手架，无需登录。</p>
+          <p className="kicker route-kicker" id="route"><Mountain />路线 · 从大本营到海外</p>
           <ol className="route" aria-label="路线总览">
             {stations.map((s, i) => (
               <li key={s.label} className={i === stations.length - 1 ? 'goal' : ''}>
@@ -247,7 +271,7 @@ export default function Home() {
 
         <section className="block" id="basecamp">
           <p className="kicker"><BookOpen />知识库 · 出海大本营</p>
-          <h2>知识库</h2>
+          <h2 className="camp-title"><span className="climb-dot" aria-hidden="true" />知识库</h2>
           <p className="reason">出海实战手记与基线文档。</p>
           <p className="track-label">实战手记</p>
           <ul className="rows">
@@ -261,20 +285,21 @@ export default function Home() {
               <ArticleRow key={a.href} tag={`基线 0${i + 1}`} title={a.title} sub="Muse" href={a.href} />
             ))}
           </ul>
-          <Out href={blog} className="btn ghost">去博客看全部文章<ArrowRight /></Out>
+          <Out href={blog} className="btn primary">打开 BLOG 博客<ArrowRight /></Out>
         </section>
+
+        <p className="kicker scaffold-kicker" id="scaffold"><Wrench />脚手架 · 出海基建</p>
 
         <ServerCamp />
 
         <Camp id="camp2" no="二号" alt="1500" name="X 平台"
           reason="有了服务器，先去全球最大的社交与新闻平台获取信息。">
           <div className="cards">
-            <TextCard label="X 平台 · 本站工具" title="X 平台免费工具"
-              desc="视频下载 · 蓝V海报 · 图片水印 · AI 改写 · 账号速览 · 限流检查"
-              status={{ text: '已上线' }} metaLeft="x.mlnay.com" />
+            <TextCard title="X 平台免费工具"
+              desc="视频下载 · 蓝V海报 · 图片水印 · AI 改写 · 账号速览 · 限流检查" />
           </div>
           <Out href={x} className="btn primary">免费 X 工具<ArrowRight /></Out>
-          <p className="btn-note">六件工具免费、无需登录，慕岚奈自己也在用。</p>
+          <p className="btn-note">工具免费、无需登录，慕岚奈自己也在用。</p>
           <ul className="rows">
             <PendingRow tag="配套手记" title="X 平台手记" />
             <PendingRow tag="配套基线" title="X 平台基线文档" />
@@ -283,13 +308,11 @@ export default function Home() {
 
         <Camp id="camp3" no="三号" alt="2000" name="手机卡"
           reason="获取信息之后，要和境外真实产生联系。">
-          <div className="cards duo">
-            <TextCard label="手机卡 · 美国" title="ENC MOBILE" desc="美国实体卡 · Wi-Fi Calling"
-              href="https://www.encmobile.com?recommendCode=TK3A"
-              metaLeft="encmobile.com" go="去官网" />
-            <TextCard label="手机卡 · 香港" title="Club SIM" desc="香港保号 · 年费低"
-              href="https://www.clubsim.com.hk/"
-              metaLeft="clubsim.com.hk" go="去官网" />
+          <div className="brand-rows">
+            <BrandRow name="ENC MOBILE" desc="美国实体卡 · Wi-Fi Calling"
+              href="https://www.encmobile.com?recommendCode=TK3A" />
+            <BrandRow name="Club SIM" desc="香港保号 · 年费低"
+              href="https://www.clubsim.com.hk/" />
           </div>
           <p className="fine">ENC 含推荐链接，价格不变。</p>
           <ul className="rows">
@@ -300,9 +323,8 @@ export default function Home() {
 
         <Camp id="camp4" no="四号" alt="2500" name="银行卡"
           reason="有了手机号，就可以申请海外的银行卡。">
-          <div className="cards">
-            <TextCard label="银行卡 · 香港" title="HSBC 汇丰" desc="香港账户"
-              href="https://www.hsbc.com.cn/" metaLeft="hsbc.com.cn" go="去官网" />
+          <div className="brand-rows">
+            <BrandRow name="HSBC 汇丰" desc="香港账户" href="https://www.hsbc.com.cn/" />
           </div>
           <ul className="rows">
             <PendingRow tag="配套手记" title="银行卡" />
