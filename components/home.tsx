@@ -321,16 +321,10 @@ export default function Home() {
 
         <section className="block about" id="about">
           <p className="kicker"><Flag />关于 · 海外目标</p>
-          <h2>先爬山，再出海</h2>
-          <p>我是慕岚奈，建筑师，热爱山野。现实世界，是建筑师建造楼宇；虚拟世界，由架构师搭建系统。肉身尚未启程，数字工地已经开工——这里记录联通海外的全过程：先储备知识，再一座营地一座营地把脚手架搭起来。</p>
+          <p>现实世界是建筑师建造楼宇，虚拟世界是架构师搭建系统。</p>
+          <p>我是慕岚奈，建筑师，热爱山野。肉身尚未启程，数字工地已经开工——这里记录联通海外的全过程：先储备知识，再一座营地一座营地把脚手架搭起来。</p>
           <p>mlnay 取自 <span lang="en">Mountains Love Nomad Architect Yang</span>，谐音「没来呢」。没建好的站，就写没来呢。</p>
           <p className="motto">先爬山，再出海。</p>
-          <footer>
-            <a href="mailto:yang@mlnay.com">联系 yang@mlnay.com</a>
-            <Out href={blog}>知识库</Out>
-            <Out href={vps}>VPS 监控</Out>
-            <Out href={x}>X 平台</Out>
-          </footer>
         </section>
       </main>
 
