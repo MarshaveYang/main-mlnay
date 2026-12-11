@@ -235,7 +235,7 @@ export default function Home() {
           <img className="hero-img" src="/window.jpg" width="900" height="534"
             alt="星光下的雪山主峰与层层森林，像从营地的方窗向外望去" fetchPriority="high" />
           <h1>别人出海先订机票，<br /><em>我先搭脚手架。</em></h1>
-          <p className="sub">先学知识，再搭脚手架。免费、无需登录。</p>
+          <p className="sub">免费的出海知识库与脚手架，无需登录。</p>
           <ol className="route" aria-label="路线总览">
             {stations.map((s, i) => (
               <li key={s.label} className={i === stations.length - 1 ? 'goal' : ''}>
