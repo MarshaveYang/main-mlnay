@@ -2,12 +2,12 @@
 
 :root{
   --bg:#ffffff; --ink:#111111; --muted:#6b6b6b; --line:#e5e5e5;
-  --accent:#365343; --bar:rgba(255,255,255,.72); --btn-bg:#111111; --btn-ink:#ffffff;
+  --accent:#365343; --bar:rgba(255,255,255,.72); --btn-bg:#111111; --btn-ink:#ffffff; --btn-light-bg:#f2f2f2;
   --red:#c0392b; --warn:#9a520a;
 }
 [data-theme='dark']{
   --bg:#0a0a0a; --ink:#f5f5f5; --muted:#a3a3a3; --line:#262626;
-  --accent:#9db8a4; --bar:rgba(10,10,10,.72); --btn-bg:#f5f5f5; --btn-ink:#0a0a0a;
+  --accent:#9db8a4; --bar:rgba(10,10,10,.72); --btn-bg:#f5f5f5; --btn-ink:#0a0a0a; --btn-light-bg:#262626;
   --red:#e57373; --warn:#e0a458;
 }
 @theme inline{
@@ -42,8 +42,15 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 .tabs a svg{width:20px;height:20px;stroke-width:1.7}
 .tabs a.on{color:var(--accent);font-weight:600}
 
-/* 首屏 */
+/* 登山线：大圆点对大标题行居中，到达实心绿、未到空心 */
 main{padding-bottom:120px}
+main.climb{position:relative;padding-left:36px}
+main.climb::before{content:'';position:absolute;left:12px;top:24px;bottom:24px;width:1px;background:var(--line)}
+.camp-title{position:relative}
+.climb-dot{position:absolute;left:-24px;top:50%;transform:translate(-50%,-50%);width:14px;height:14px;border-radius:50%;border:2px solid var(--accent);background:var(--bg);z-index:1}
+.climb-dot.reached{background:var(--accent)}
+
+/* 首屏 */
 .hero{padding-top:24px}
 .hero-img{display:block;width:100%;aspect-ratio:16/9.5;object-fit:cover;border-radius:2px}
 .hero h1{margin-top:24px;font-size:34px;line-height:1.25;letter-spacing:-.01em}
@@ -51,7 +58,8 @@ main{padding-bottom:120px}
 .hero .sub{margin-top:10px;font-size:15px}
 
 /* 路线总览：竖排纯导航 */
-.route{display:flex;justify-content:space-between;margin:32px 0 8px;padding:0;list-style:none;position:relative}
+.route-kicker{margin-top:40px}
+.route{display:flex;justify-content:space-between;margin:20px 0 8px;padding:0;list-style:none;position:relative}
 .route::before{content:'';position:absolute;top:4px;left:12px;right:12px;border-top:1px solid var(--line)}
 .route a{display:flex;flex-direction:column;align-items:center;gap:10px;text-decoration:none;padding:0 2px;min-width:40px}
 .route .dot{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--muted);background:var(--bg);position:relative;z-index:1}
@@ -61,6 +69,8 @@ main{padding-bottom:120px}
 
 /* 分段 */
 section.block{margin-top:56px}
+.scaffold-kicker{margin-top:56px}
+.scaffold-kicker+section.block{margin-top:24px}
 .kicker{display:flex;align-items:center;gap:8px;font-size:13px;letter-spacing:.14em;color:var(--muted);border-top:1px solid var(--line);padding-top:20px}
 .kicker svg{width:15px;height:15px;color:var(--accent)}
 .block h2{margin-top:10px;font-size:22px;letter-spacing:-.01em}
@@ -93,10 +103,11 @@ a.row:hover .t{color:var(--accent)}
 .card .desc{font-size:13px}
 .card .meta{margin-top:auto;padding-top:10px;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;font-size:13px;color:var(--muted)}
 .card .meta .price{font-size:17px;font-weight:600;color:var(--ink)}
-.card .meta .go{color:var(--accent);font-weight:600;white-space:nowrap;display:inline-flex;align-items:center;gap:2px}
+.card .meta .go{background:var(--btn-light-bg);color:var(--ink);font-weight:600;white-space:nowrap;display:inline-flex;align-items:center;gap:2px;padding:8px 14px;border-radius:999px;font-size:13.5px}
 .card .meta .go svg{width:14px;height:14px}
 a.card:hover h3{color:var(--accent)}
 .card.dim{opacity:.72}
+.card.compact{min-height:0}
 .fine{font-size:12px;margin-top:10px}
 .fine+.fine{margin-top:2px}
 
@@ -104,15 +115,21 @@ a.card:hover h3{color:var(--accent)}
 .btn{display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;margin-top:24px;padding:12px 20px;border-radius:999px;font-size:15px;font-weight:600;text-decoration:none}
 .btn svg{width:16px;height:16px}
 .btn.primary{background:var(--btn-bg);color:var(--btn-ink)}
-.btn.ghost{border:1px solid var(--line);color:var(--ink);background:transparent}
+.btn.light{background:var(--btn-light-bg);color:var(--ink);min-height:40px;margin-top:0;padding:9px 16px;font-size:14px;flex-shrink:0}
 .btn-note{text-align:center;font-size:12.5px;margin-top:10px}
-.btn-note .warn{display:block;color:var(--warn);font-weight:600;margin-top:2px}
+
+/* 行式推荐 */
+.brand-rows{margin-top:8px}
+.brand-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0;border-top:1px solid var(--line)}
+.brand-main h3{font-size:19px;letter-spacing:-.01em}
+.brand-main .desc{font-size:13px;margin-top:4px}
 
 /* 关于 */
 .about p{margin-top:14px;font-size:14.5px;line-height:1.8;max-width:62ch}
+.about .kicker{margin-top:0}
 .about .grey{color:var(--muted);margin-top:6px}
-.about .grey:first-of-type{margin-top:14px}
-.about .motto{font-size:20px;color:var(--ink);font-weight:500;margin-top:28px}
+.about .grey:first-of-type{margin-top:10px}
+.about .motto{font-size:22px;color:var(--ink);font-weight:700;margin-top:28px}
 footer{margin-top:64px;border-top:1px solid var(--line);padding-top:20px;display:flex;flex-wrap:wrap;gap:8px 24px;font-size:13.5px}
 footer a{text-decoration:none;color:var(--muted)}
 footer a:hover{color:var(--accent)}
