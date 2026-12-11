@@ -1,11 +1,40 @@
 import type { Metadata, Viewport } from 'next'
-import { Noto_Serif_SC, JetBrains_Mono, Source_Serif_4 } from 'next/font/google'
 import '@fontsource-variable/inter'
 import '@fontsource-variable/noto-sans-sc'
 import './globals.css'
-export const metadata: Metadata = {title:'mlnay · 慕岚奈｜建筑师的出海手记',description:'慕岚奈的出海施工手记：人在国内，记录海外工作准备、建站补给与开发工具。免费指南和小工具，无需登录。',alternates:{canonical:'https://mlnay.com'},openGraph:{title:'mlnay · 慕岚奈｜建筑师的出海手记',description:'慕岚奈的出海施工手记：人在国内，记录海外工作准备、建站补给与开发工具。',url:'https://mlnay.com',siteName:'mlnay',images:[{url:'/banner.jpg',width:1460,height:724}]}}
-export const viewport: Viewport = {themeColor:'#ECE6D6',colorScheme:'light'}
-const serif = Noto_Serif_SC({weight:['600','700'],subsets:['latin'],variable:'--font-serif-sc',display:'swap',preload:false})
-const mono = JetBrains_Mono({subsets:['latin'],variable:'--font-jb',display:'swap'})
-const display = Source_Serif_4({subsets:['latin'],style:['normal','italic'],variable:'--font-ss',display:'swap'})
-export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="zh-CN" className={`bg-background ${display.variable} ${serif.variable} ${mono.variable}`}><body className="font-sans antialiased">{children}</body></html>}
+
+export const metadata: Metadata = {
+  metadataBase: new URL('https://mlnay.com'),
+  title: 'mlnay · 慕岚奈｜先学知识，再搭脚手架',
+  description: '慕岚奈的出海知识库与脚手架：实战手记、基线文档，服务器、X 平台、手机卡、银行卡、绿卡五座营地。免费、无需登录。',
+  alternates: { canonical: 'https://mlnay.com' },
+  openGraph: {
+    title: 'mlnay · 慕岚奈｜先学知识，再搭脚手架',
+    description: '别人出海先订机票，我先搭脚手架。免费、无需登录。',
+    url: 'https://mlnay.com',
+    siteName: 'mlnay',
+    images: [{ url: '/banner.jpg', width: 1460, height: 724 }],
+  },
+}
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
+    { media: '(prefers-color-scheme: dark)', color: '#0a0a0a' },
+  ],
+  colorScheme: 'light dark',
+}
+
+// 首屏前定主题：手动选择优先，其次跟随系统，避免闪烁
+const themeScript = `(function(){try{var t=localStorage.getItem('mlnay-theme');if(t!=='dark'&&t!=='light'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='light'}})()`
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="zh-CN" data-theme="light" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
+      <body className="antialiased">{children}</body>
+    </html>
+  )
+}
