@@ -110,6 +110,8 @@ a.card:hover h3{color:var(--accent)}
 
 /* 关于 */
 .about p{margin-top:14px;font-size:14.5px;line-height:1.8;max-width:62ch}
+.about .grey{color:var(--muted);margin-top:6px}
+.about .grey:first-of-type{margin-top:14px}
 .about .motto{font-size:20px;color:var(--ink);font-weight:500;margin-top:28px}
 footer{margin-top:64px;border-top:1px solid var(--line);padding-top:20px;display:flex;flex-wrap:wrap;gap:8px 24px;font-size:13.5px}
 footer a{text-decoration:none;color:var(--muted)}
