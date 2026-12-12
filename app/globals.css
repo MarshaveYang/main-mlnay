@@ -141,3 +141,13 @@ footer a:hover{color:var(--accent)}
   .cards.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:0 28px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* FAQ：折叠展开，发丝线分隔，无框无按钮 */
+.faq{margin-top:16px}
+.faq details{border-top:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding-block:10px;font-size:15px;font-weight:500;color:var(--ink)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:'+';color:var(--muted);font-size:16px;flex-shrink:0}
+.faq details[open] summary::after{content:'−'}
+.faq summary:hover{color:var(--accent)}
+.faq details p{padding:0 0 14px;font-size:14px;line-height:1.7}
