@@ -369,7 +369,7 @@ export default function Home() {
           reason="获取信息之后，要和境外真实产生联系。">
           <div className="brand-rows">
             <BrandRow name="ENC MOBILE" desc="美国实体卡 · Wi-Fi Calling"
-              href="https://www.encmobile.com?recommendCode=TK3A" />
+              href="https://www.encmobile.com?recommendCode=U5M6" />
             <BrandRow name="Club SIM" desc="香港保号 · 年费低"
               href="https://www.clubsim.com.hk/" />
           </div>
