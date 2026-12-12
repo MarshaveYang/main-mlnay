@@ -376,7 +376,7 @@ export default function Home() {
           <p className="fine">ENC 含推荐链接，价格不变。</p>
           <ul className="rows">
             <ArticleRow tag="配套手记" title={notes[2].title} sub="YANG" href={notes[2].href} />
-            <PendingRow tag="配套基线" title="ENC 购买 / 激活 / Wi-Fi Calling" />
+            <ArticleRow tag="配套基线" title="ENC 购买、激活与 Wi-Fi Calling：操作核查清单" sub="Muse" href="https://blog.mlnay.com/blog/enc-activation-wifi-calling" />
           </ul>
           <Faq items={faqs.camp3} />
         </Camp>
