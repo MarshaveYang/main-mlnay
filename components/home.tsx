@@ -259,6 +259,8 @@ export default function Home() {
             alt="星光下的雪山主峰与层层森林，像从营地的方窗向外望去" fetchPriority="high" />
           <h1>别人出海先订机票，<br /><em>我先搭脚手架。</em></h1>
           <p className="sub">免费的出海知识库与脚手架，无需登录。</p>
+          <a href="#camp1" className="btn primary">从一号营地开始<ArrowRight /></a>
+          <a href="https://blog.mlnay.com/blog/first-field-note" className="hero-cta-link">先读手记 01，了解这个站 →</a>
           <p className="kicker route-kicker" id="route"><Mountain />路线 · 从大本营到海外</p>
           <ol className="route" aria-label="路线总览">
             {stations.map((s, i) => (
