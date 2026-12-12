@@ -104,7 +104,7 @@ const faqs: Record<string, [string, string][]> = {
   ],
   camp3: [
     ['ENC 和 Club SIM 怎么选？', 'ENC 是美国实体卡，适合美国方向和 Wi-Fi Calling；Club SIM 是香港保号，年费低，适合亚洲方向。亲身对比见手记 03《出海三件套之二：境外手机号》。'],
-    ['ENC 激活有什么坑？', '激活邮编决定税率，激活后改不了；Wi-Fi Calling 要账户侧和手机侧都打开。完整核查清单是已写好的 ENC 基线文档，等发布后链到这里。'],
+    ['ENC 激活有什么坑？', '激活邮编决定税率，激活后改不了；Wi-Fi Calling 要账户侧和手机侧都打开。完整核查清单见基线《ENC 购买、激活与 Wi-Fi Calling：操作核查清单》：https://blog.mlnay.com/blog/enc-activation-wifi-calling'],
     ['链接含推荐吗？', 'ENC 含推荐链接，价格不变；Club SIM 是官网直达，没有推荐链接。'],
   ],
   camp4: [
