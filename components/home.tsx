@@ -387,7 +387,7 @@ export default function Home() {
             <BrandRow name="HSBC 汇丰" desc="香港账户" href="https://www.hsbc.com.cn/" />
           </div>
           <ul className="rows">
-            <PendingRow tag="配套手记" title="银行卡" />
+            <ArticleRow tag="配套手记" title="出海三件套之三：境外银行卡" sub="YANG" href="https://blog.mlnay.com/blog/overseas-bank-card" />
             <PendingRow tag="配套基线" title="银行卡基线文档" />
           </ul>
           <Faq items={faqs.camp4} />
