@@ -87,6 +87,60 @@ function BrandRow({ name, desc, href }: { name: string; desc: string; href: stri
   )
 }
 
+
+/* ---------- FAQ：各营地配套行后折叠展开 ---------- */
+const faqs: Record<string, [string, string][]> = {
+  camp1: [
+    ['为什么不用现成的机场或 VPN，要自己搭服务器？', '机场和 VPN 不够稳，出海要有自己的服务器。选型理由见手记 02《为什么我只推荐这三款 VPS》。'],
+    ['新手选 VPS 先看什么？', '先看线路和机房，再看配置：电信、联通、移动三网都要照顾到，配置别低于 2 核 2G。步骤见基线 01《新手怎么选 VPS：下单前的五步功课》。'],
+    ['CN2 GIA、9929、CMIN2 是什么意思？', '是三家运营商的优化线路标记，分别对应电信、联通、移动。怎么读见基线 02《读懂线路标记：CN2 GIA、9929 与 CMIN2》。'],
+    ['看中的套餐没货怎么办？', '热门套餐经常缺货，先用本站的 VPS 库存监控盯着，补货再下单；下单前必查项见基线 03《热门 VPS 补货时，下单前必查的 8 件事》。'],
+    ['主站写的价格准吗？', '价格和库存变化快，以官网和库存监控的实时数据为准，主站卡片只作参考。'],
+  ],
+  camp2: [
+    ['X 工具收费吗？要登录吗？', '免费、无需登录，慕岚奈自己也在用。入口在 x.mlnay.com。'],
+    ['工具能做什么？', '视频下载、蓝V海报、图片水印、AI 改写、账号速览、限流检查，后续还会加。'],
+    ['AI 改写为什么有次数限制？', '用的是免费额度，限次是为了让更多人能用；额度用完可以复制提示词去别处改。'],
+  ],
+  camp3: [
+    ['ENC 和 Club SIM 怎么选？', 'ENC 是美国实体卡，适合美国方向和 Wi-Fi Calling；Club SIM 是香港保号，年费低，适合亚洲方向。亲身对比见手记 03《出海三件套之二：境外手机号》。'],
+    ['ENC 激活有什么坑？', '激活邮编决定税率，激活后改不了；Wi-Fi Calling 要账户侧和手机侧都打开。完整核查清单是已写好的 ENC 基线文档，等发布后链到这里。'],
+    ['链接含推荐吗？', 'ENC 含推荐链接，价格不变；Club SIM 是官网直达，没有推荐链接。'],
+  ],
+  camp4: [
+    ['为什么银行卡排在手机卡后面？', '有了境外手机号，才方便申请和验证海外的银行卡，所以路线是先手机卡、再银行卡。'],
+    ['现在推荐哪家？', '目前只放汇丰香港账户的官网入口；手记和基线都还没来呢，写好再补，不编没亲测的内容。'],
+  ],
+  camp5: [
+    ['这一站为什么是「没来呢」？', '这一站还没建好，先把前面四站搭起来。这里只记录慕岚奈自己的过程，不做身份办理教学。'],
+  ],
+  site: [
+    ['这个站收费吗？要注册吗？', '免费、无需登录。开源工具免费，规则从零搭建，安全帽请自备。'],
+    ['手记和基线文档有什么区别？', '实战手记是真人亲测，可以推荐商家和产品；基线文档由 Muse 按公开资料整理，客观口径，不含个人推荐。'],
+    ['为什么路线是服务器 → X 平台 → 手机卡 → 银行卡？', '先有自己的服务器联通海外，再去 X 获取全球信息，然后用境外手机号和境外真实产生联系，最后申请银行卡。顺序是慕岚奈的方法论，不必照抄。'],
+  ],
+}
+function Faq({ items }: { items: [string, string][] }) {
+  return (
+    <div className="faq">
+      {items.map(([q, a]) => (
+        <details key={q}>
+          <summary>{q}</summary>
+          <p>{a}</p>
+        </details>
+      ))}
+    </div>
+  )
+}
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: Object.values(faqs).flat().map(([q, a]) => ({
+    '@type': 'Question', name: q,
+    acceptedAnswer: { '@type': 'Answer', text: a },
+  })),
+}
+
 /* ---------- 营地骨架 ---------- */
 function Camp({ id, no, alt, name, reason, children }: {
   id: string; no: string; alt: string; name: string; reason: string; children: React.ReactNode
@@ -156,6 +210,7 @@ function ServerCamp() {
         <ArticleRow tag="配套手记" title={notes[1].title} sub="YANG" href={notes[1].href} />
         <ArticleRow tag="配套基线" title={baselines[0].title} sub="Muse" href={baselines[0].href} />
       </ul>
+      <Faq items={faqs.camp1} />
     </Camp>
   )
 }
@@ -243,6 +298,7 @@ export default function Home() {
   }, [])
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
       <header className="topbar">
         <div className="wrap topbar-in">
           <a href="#top" className="brand">
@@ -306,6 +362,7 @@ export default function Home() {
             <PendingRow tag="配套手记" title="X 平台手记" />
             <PendingRow tag="配套基线" title="X 平台基线文档" />
           </ul>
+          <Faq items={faqs.camp2} />
         </Camp>
 
         <Camp id="camp3" no="三号" alt="2000" name="手机卡"
@@ -321,6 +378,7 @@ export default function Home() {
             <ArticleRow tag="配套手记" title={notes[2].title} sub="YANG" href={notes[2].href} />
             <PendingRow tag="配套基线" title="ENC 购买 / 激活 / Wi-Fi Calling" />
           </ul>
+          <Faq items={faqs.camp3} />
         </Camp>
 
         <Camp id="camp4" no="四号" alt="2500" name="银行卡"
@@ -332,6 +390,7 @@ export default function Home() {
             <PendingRow tag="配套手记" title="银行卡" />
             <PendingRow tag="配套基线" title="银行卡基线文档" />
           </ul>
+          <Faq items={faqs.camp4} />
         </Camp>
 
         <Camp id="camp5" no="五号" alt="3000" name="绿卡"
@@ -343,7 +402,12 @@ export default function Home() {
             <PendingRow tag="配套手记" title="绿卡" />
             <PendingRow tag="配套基线" title="绿卡基线文档" />
           </ul>
+          <Faq items={faqs.camp5} />
         </Camp>
+
+        <section className="block">
+          <Faq items={faqs.site} />
+        </section>
 
         <section className="block about" id="about">
           <p className="kicker"><Flag />关于 · 海外目标</p>
