@@ -1,5 +1,5 @@
 'use client'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import useSWR from 'swr'
 import {
   ArrowRight, ArrowUpRight, BookOpen, ChevronRight, Flag, Layers, Moon, Mountain, Route, Sun, Wrench,
@@ -30,6 +30,37 @@ function ThemeToggle() {
         <i className={theme === 'dark' ? 'on' : ''}><Moon /></i>
       </button>
     </div>
+  )
+}
+
+/* ---------- 首屏宣传片 ---------- */
+function HeroVideo() {
+  const ref = useRef<HTMLVideoElement>(null)
+  const [failed, setFailed] = useState(false)
+  useEffect(() => {
+    const v = ref.current
+    if (!v) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) {
+        if (!v.src) v.src = '/promo.mp4'
+        v.play().catch(() => {})
+      } else {
+        v.pause()
+      }
+    }, { threshold: 0.2 })
+    io.observe(v)
+    return () => io.disconnect()
+  }, [])
+  if (failed) {
+    return <img className="hero-img" src="/window.jpg" width="900" height="534"
+      alt="星光下的雪山主峰与层层森林，像从营地的方窗向外望去" fetchPriority="high" />
+  }
+  return (
+    <video ref={ref} className="hero-img" width="960" height="540"
+      poster="/promo-poster.jpg" muted loop playsInline preload="none"
+      aria-label="慕岚奈宣传片：声波化作群山，先爬山，再出海"
+      onError={() => setFailed(true)} />
   )
 }
 
@@ -311,8 +342,7 @@ export default function Home() {
 
       <main className="wrap climb">
         <section className="hero" id="top">
-          <img className="hero-img" src="/window.jpg" width="900" height="534"
-            alt="星光下的雪山主峰与层层森林，像从营地的方窗向外望去" fetchPriority="high" />
+          <HeroVideo />
           <h1>别人出海先订机票，<br /><em>我先搭脚手架。</em></h1>
           <p className="sub">免费的出海知识库与脚手架，无需登录。</p>
           <a href="#camp1" className="btn primary">从一号营地开始<ArrowRight /></a>
