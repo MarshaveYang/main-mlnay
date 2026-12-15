@@ -319,10 +319,11 @@ function BottomBar() {
 
 /* ---------- 页面 ---------- */
 export default function Home() {
-  const { data: latest } = useSWR('blog-latest-articles', loadLatestArticles, {
+  const { data } = useSWR('blog-latest-articles', loadLatestArticles, {
     fallbackData: { notes: fallbackNotes, baselines: fallbackBaselines },
     refreshInterval: 1800000,
   })
+  const latest = data ?? { notes: fallbackNotes, baselines: fallbackBaselines }
   useEffect(() => {
     const dots = Array.from(document.querySelectorAll('.climb-dot'))
     const onScroll = () => {
