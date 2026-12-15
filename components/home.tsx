@@ -4,7 +4,10 @@ import useSWR from 'swr'
 import {
   ArrowRight, ArrowUpRight, BookOpen, ChevronRight, Flag, Layers, Moon, Mountain, Route, Sun, Wrench,
 } from 'lucide-react'
-import { baselines, blog, notes, vps, x } from '@/lib/catalog'
+import {
+  blog, camp1Baseline, camp1Note, camp3Baselines, camp3Note, camp4Baselines, camp4Note,
+  fallbackBaselines, fallbackNotes, loadLatestArticles, vps, x,
+} from '@/lib/catalog'
 
 function Out({ href, children, className }: { href: string; children: React.ReactNode; className?: string }) {
   return <a href={href} className={className} target="_blank" rel="noopener noreferrer">{children}</a>
@@ -140,7 +143,7 @@ const faqs: Record<string, [string, string][]> = {
   ],
   camp4: [
     ['为什么银行卡排在手机卡后面？', '有了境外手机号，才方便申请和验证海外的银行卡，所以路线是先手机卡、再银行卡。'],
-    ['现在推荐哪家？', '目前只放汇丰香港账户的官网入口；亲测经历见手记 04《出海三件套之三：境外银行卡》：https://blog.mlnay.com/blog/overseas-bank-card。基线还没来呢，写好再补，不编没亲测的内容。'],
+    ['现在推荐哪家？', '目前只放汇丰香港账户的官网入口；亲测经历见手记 04《出海三件套之三：境外银行卡》：https://blog.mlnay.com/blog/overseas-bank-card。配套基线已补齐：汇丰香港开户、一地 Premier 全球 Premier、汇丰环球转账三篇，见下方配套行。'],
   ],
   camp5: [
     ['这一站为什么是「没来呢」？', '这一站还没建好，先把前面四站搭起来。这里只记录慕岚奈自己的过程，不做身份办理教学。'],
@@ -238,8 +241,8 @@ function ServerCamp() {
       <Out href={vps} className="btn primary">监控 VPS 库存<ArrowRight /></Out>
       <p className="btn-note">热门套餐经常缺货，慕岚奈做了库存监控。</p>
       <ul className="rows">
-        <ArticleRow tag="配套手记" title={notes[1].title} sub="YANG" href={notes[1].href} />
-        <ArticleRow tag="配套基线" title={baselines[0].title} sub="Muse" href={baselines[0].href} />
+        <ArticleRow tag="配套手记" title={camp1Note.title} sub="YANG" href={camp1Note.href} />
+        <ArticleRow tag="配套基线" title={camp1Baseline.title} sub="Muse" href={camp1Baseline.href} />
       </ul>
       <Faq items={faqs.camp1} />
     </Camp>
@@ -316,6 +319,10 @@ function BottomBar() {
 
 /* ---------- 页面 ---------- */
 export default function Home() {
+  const { data: latest } = useSWR('blog-latest-articles', loadLatestArticles, {
+    fallbackData: { notes: fallbackNotes, baselines: fallbackBaselines },
+    refreshInterval: 1800000,
+  })
   useEffect(() => {
     const dots = Array.from(document.querySelectorAll('.climb-dot'))
     const onScroll = () => {
@@ -363,14 +370,14 @@ export default function Home() {
           <p className="reason">出海实战手记与基线文档。</p>
           <p className="track-label">实战手记</p>
           <ul className="rows">
-            {notes.map((a, i) => (
-              <ArticleRow key={a.href} tag={`手记 0${i + 1}`} title={a.title} sub="YANG" href={a.href} />
+            {latest.notes.map(a => (
+              <ArticleRow key={a.href} tag={a.tag} title={a.title} sub="YANG" href={a.href} />
             ))}
           </ul>
           <p className="track-label">基线文档</p>
           <ul className="rows">
-            {baselines.map((a, i) => (
-              <ArticleRow key={a.href} tag={`基线 0${i + 1}`} title={a.title} sub="Muse" href={a.href} />
+            {latest.baselines.map(a => (
+              <ArticleRow key={a.href} tag={a.tag} title={a.title} sub="Muse" href={a.href} />
             ))}
           </ul>
           <Out href={blog} className="btn primary">打开 BLOG 博客<ArrowRight /></Out>
@@ -405,8 +412,10 @@ export default function Home() {
           </div>
           <p className="fine">ENC 含推荐链接，价格不变。</p>
           <ul className="rows">
-            <ArticleRow tag="配套手记" title={notes[2].title} sub="YANG" href={notes[2].href} />
-            <ArticleRow tag="配套基线" title="ENC 购买、激活与 Wi-Fi Calling：操作核查清单" sub="Muse" href="https://blog.mlnay.com/blog/enc-activation-wifi-calling" />
+            <ArticleRow tag="配套手记" title={camp3Note.title} sub="YANG" href={camp3Note.href} />
+            {camp3Baselines.map(a => (
+              <ArticleRow key={a.href} tag="配套基线" title={a.title} sub="Muse" href={a.href} />
+            ))}
           </ul>
           <Faq items={faqs.camp3} />
         </Camp>
@@ -417,8 +426,10 @@ export default function Home() {
             <BrandRow name="HSBC 汇丰" desc="香港账户" href="https://www.hsbc.com.cn/" />
           </div>
           <ul className="rows">
-            <ArticleRow tag="配套手记" title="出海三件套之三：境外银行卡" sub="YANG" href="https://blog.mlnay.com/blog/overseas-bank-card" />
-            <PendingRow tag="配套基线" title="银行卡基线文档" />
+            <ArticleRow tag="配套手记" title={camp4Note.title} sub="YANG" href={camp4Note.href} />
+            {camp4Baselines.map(a => (
+              <ArticleRow key={a.href} tag="配套基线" title={a.title} sub="Muse" href={a.href} />
+            ))}
           </ul>
           <Faq items={faqs.camp4} />
         </Camp>
