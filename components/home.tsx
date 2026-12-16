@@ -9,8 +9,8 @@ import {
   fallbackBaselines, fallbackNotes, loadLatestArticles, vps, x,
 } from '@/lib/catalog'
 
-function Out({ href, children, className }: { href: string; children: React.ReactNode; className?: string }) {
-  return <a href={href} className={className} target="_blank" rel="noopener noreferrer">{children}</a>
+function Out({ href, children, className, sponsored }: { href: string; children: React.ReactNode; className?: string; sponsored?: boolean }) {
+  return <a href={href} className={className} target="_blank" rel={sponsored ? 'sponsored noopener noreferrer' : 'noopener noreferrer'}>{children}</a>
 }
 
 /* ---------- 主题切换 ---------- */
@@ -62,7 +62,7 @@ function HeroVideo() {
   return (
     <video ref={ref} className="hero-img" width="960" height="540"
       poster="/promo-poster.jpg" muted loop playsInline preload="none"
-      aria-label="慕岚奈宣传片：声波化作群山，先爬山，再出海"
+      aria-label="登机牌盖章没来呢，人还没来，准备先到。先爬山，再出海"
       onError={() => setFailed(true)} />
   )
 }
@@ -71,9 +71,9 @@ function HeroVideo() {
 type CardProps = {
   label?: string; title: string; desc: string; href?: string
   status?: { text: string; out?: boolean }
-  metaLeft?: React.ReactNode; go?: string; dim?: boolean
+  metaLeft?: React.ReactNode; go?: string; dim?: boolean; sponsored?: boolean
 }
-function TextCard({ label, title, desc, href, status, metaLeft, go, dim }: CardProps) {
+function TextCard({ label, title, desc, href, status, metaLeft, go, dim, sponsored }: CardProps) {
   const body = <>
     {(label || status) && (
       <div className="label">
@@ -92,7 +92,7 @@ function TextCard({ label, title, desc, href, status, metaLeft, go, dim }: CardP
   </>
   const cls = ['card', dim && 'dim', !label && !metaLeft && !go && 'compact'].filter(Boolean).join(' ')
   return href
-    ? <Out href={href} className={cls}>{body}</Out>
+    ? <Out href={href} className={cls} sponsored={sponsored}>{body}</Out>
     : <article className={cls}>{body}</article>
 }
 
@@ -109,14 +109,14 @@ const PendingRow = ({ tag, title }: { tag: string; title: string }) =>
   <ArticleRow tag={tag} title={title} sub="没来呢" />
 
 /* ---------- 行式推荐：左名称+说明，右浅色按钮（外部/推荐链接） ---------- */
-function BrandRow({ name, desc, href }: { name: string; desc: string; href: string }) {
+function BrandRow({ name, desc, href, sponsored }: { name: string; desc: string; href: string; sponsored?: boolean }) {
   return (
     <div className="brand-row">
       <div className="brand-main">
         <h3>{name}</h3>
         <p className="desc">{desc}</p>
       </div>
-      <Out href={href} className="btn light">去官网<ArrowUpRight /></Out>
+      <Out href={href} className="btn light" sponsored={sponsored}>去官网<ArrowUpRight /></Out>
     </div>
   )
 }
@@ -222,11 +222,16 @@ async function load(url: string): Promise<Feed> {
 function ServerCamp() {
   const { data, error } = useSWR('https://mlnay-vps-monitor.marshaveyang.workers.dev/api/vps', load, { refreshInterval: 1800000 })
   const feed = data ?? fallback
+  // 二次刷新失败时 SWR 保留旧 data 并置 error：旧库存只能标历史状态，
+  // 明确提示更新失败并保留上次成功检查的真实时间；恢复成功后 error 清除，警告自动撤销。
+  const stale = !!data && !!error
   const checkedText = data?.checked
     ? new Date(data.checked).toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai', hour12: false, month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' })
     : null
   const stockNote = data
-    ? `每 30 分钟检查一次${checkedText ? `，最近检查 ${checkedText}` : ''}；库存、续费价与最终费用以商家结算页为准。`
+    ? stale
+      ? `更新失败，以下为上次结果${checkedText ? `（最近检查 ${checkedText}）` : ''}；库存、续费价与最终费用以商家结算页为准。`
+      : `每 30 分钟检查一次${checkedText ? `，最近检查 ${checkedText}` : ''}；库存、续费价与最终费用以商家结算页为准。`
     : `${error ? '库存未知' : '查询中'}，价格为 ${fallback.checked} 快照；库存、续费价与最终费用以商家结算页为准。`
   const selected = picks.flatMap(([provider, name]) =>
     feed.plans.find(p => p.providerCN === provider && p.planName === name) ?? [])
@@ -239,7 +244,8 @@ function ServerCamp() {
             title={p.planName}
             desc={p.cpu && p.ram ? `${p.locationCN} · ${p.cpu}C/${p.ram}` : p.locationCN}
             href={p.affiliateLink}
-            status={{ text: data ? (p.inStock ? '有货' : p.inStock === false ? '缺货' : '库存未知') : error ? '库存未知' : '查询中', out: !!data && p.inStock === false }}
+            sponsored
+            status={{ text: data ? (p.inStock === null ? '库存未知' : `${stale ? '历史' : ''}${p.inStock ? '有货' : '缺货'}`) : error ? '库存未知' : '查询中', out: !!data && p.inStock === false }}
             dim={!!data && p.inStock === false}
             metaLeft={<><span className="price num">{p.priceOriginal}</span> 约 ¥{Math.round(p.priceMonthlyCNY)}/月</>}
             go={`去 ${p.providerCN} 官网`} />
@@ -416,7 +422,7 @@ export default function Home() {
           reason="获取信息之后，要和境外真实产生联系。">
           <div className="brand-rows">
             <BrandRow name="ENC MOBILE" desc="美国实体卡 · Wi-Fi Calling"
-              href="https://www.encmobile.com?recommendCode=U5M6" />
+              href="https://www.encmobile.com?recommendCode=U5M6" sponsored />
             <BrandRow name="Club SIM" desc="香港保号 · 年费低"
               href="https://www.clubsim.com.hk/" />
           </div>
