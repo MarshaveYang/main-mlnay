@@ -33,6 +33,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="zh-CN" data-theme="light" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script defer src="https://stats.mlnay.com/script.js" data-website-id="bfc62545-6e69-46a4-a828-bee7c8290ff8"></script>
       </head>
       <body className="antialiased">{children}</body>
     </html>
