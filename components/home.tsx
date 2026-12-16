@@ -129,7 +129,7 @@ const faqs: Record<string, [string, string][]> = {
     ['新手选 VPS 先看什么？', '先看线路和机房，再看配置：电信、联通、移动三网都要照顾到，配置别低于 2 核 2G。步骤见基线 01《新手怎么选 VPS：下单前的五步功课》。'],
     ['CN2 GIA、9929、CMIN2 是什么意思？', '是三家运营商的优化线路标记，分别对应电信、联通、移动。怎么读见基线 02《读懂线路标记：CN2 GIA、9929 与 CMIN2》。'],
     ['看中的套餐没货怎么办？', '热门套餐经常缺货，先用本站的 VPS 库存监控盯着，补货再下单；下单前必查项见基线 03《热门 VPS 补货时，下单前必查的 8 件事》。'],
-    ['主站写的价格准吗？', '价格和库存变化快，以官网和库存监控的实时数据为准，主站卡片只作参考。'],
+    ['主站写的价格准吗？', '价格和库存变化快。库存监控每 30 分钟检查一次，页面显示最近一次成功检查的结果；库存、续费价与最终费用以商家结算页为准。'],
   ],
   camp2: [
     ['X 工具收费吗？要登录吗？', '免费、无需登录，慕岚奈自己也在用。入口在 x.mlnay.com。'],
@@ -139,7 +139,7 @@ const faqs: Record<string, [string, string][]> = {
   camp3: [
     ['ENC 和 Club SIM 怎么选？', 'ENC 是美国实体卡，适合美国方向和 Wi-Fi Calling；Club SIM 是香港保号，年费低，适合亚洲方向。亲身对比见手记 03《出海三件套之二：境外手机号》。'],
     ['ENC 激活有什么坑？', '激活邮编决定税率，激活后改不了；Wi-Fi Calling 要账户侧和手机侧都打开。完整核查清单见基线《ENC 购买、激活与 Wi-Fi Calling：操作核查清单》：https://blog.mlnay.com/blog/enc-activation-wifi-calling'],
-    ['链接含推荐吗？', 'ENC 含推荐链接，价格不变；Club SIM 是官网直达，没有推荐链接。'],
+    ['链接含推荐吗？', 'ENC 含推荐链接，通过链接购买本站可能获得佣金，价格以商家结算页为准；Club SIM 是官网直达，没有推荐链接。'],
   ],
   camp4: [
     ['为什么银行卡排在手机卡后面？', '有了境外手机号，才方便申请和验证海外的银行卡，所以路线是先手机卡、再银行卡。'],
@@ -190,35 +190,44 @@ function Camp({ id, no, alt, name, reason, children }: {
 }
 
 /* ---------- 一号营地 VPS 数据 ---------- */
-type Plan = { providerCN: string; planName: string; locationCN: string; priceOriginal: string; priceMonthlyCNY: number; affiliateLink: string; inStock: boolean }
-type Feed = { plans: Plan[]; checked: string }
+type Plan = { providerCN: string; planName: string; locationCN: string; priceOriginal: string; priceMonthlyCNY: number; affiliateLink: string; inStock: boolean | null; cpu?: number; ram?: string; checkedAt?: string }
+type Feed = { plans: Plan[]; checked: string | null }
 const picks: [string, string][] = [['搬瓦工', 'E-Commerce VPS · 3C/2G/40G'], ['DMIT', 'LAX.AS3.Pro.Pocket'], ['V.PS', 'San Jose Essential']]
 const fallback: Feed = {
   checked: '2026-12-07',
   plans: ([
-    ['搬瓦工', 'E-Commerce VPS · 3C/2G/40G', '多机房', '$89.99/季', 200.1, 'https://bwh81.net/aff.php?aff=85847&pid=88'],
-    ['DMIT', 'LAX.AS3.Pro.Pocket', '美国-洛杉矶', '$17.90/月', 119.4, 'https://www.dmit.io/aff.php?aff=30071&pid=254'],
-    ['V.PS', 'San Jose Essential', '美国-圣何塞', '€9.95/月', 71.6, 'https://aff.af/8TLR'],
-  ] as const).map(([p, n, l, o, v, a]) => ({
+    ['搬瓦工', 'E-Commerce VPS · 3C/2G/40G', '多机房', '$89.99/季', 200.1, 'https://bwh81.net/aff.php?aff=85847&pid=88', 3, '2G'],
+    ['DMIT', 'LAX.AS3.Pro.Pocket', '美国-洛杉矶', '$17.90/月', 119.4, 'https://www.dmit.io/aff.php?aff=30071&pid=254', 2, '2G'],
+    ['V.PS', 'San Jose Essential', '美国-圣何塞', '€9.95/月', 71.6, 'https://aff.af/8TLR', 2, '2G'],
+  ] as const).map(([p, n, l, o, v, a, cpu, ram]) => ({
     providerCN: p, planName: n, locationCN: l, priceOriginal: o,
-    priceMonthlyCNY: v, affiliateLink: a, inStock: true,
+    priceMonthlyCNY: v, affiliateLink: a, inStock: null, cpu, ram,
   })),
 }
 async function load(url: string): Promise<Feed> {
   const r = await fetch(url, { signal: AbortSignal.timeout(10000) })
   if (!r.ok) throw Error()
-  const { plans } = await r.json()
+  const { plans, updatedAt } = await r.json()
   if (!Array.isArray(plans)) throw Error()
   const valid = plans.filter((p: Plan) =>
     typeof p?.providerCN === 'string' && typeof p.planName === 'string' &&
     typeof p.locationCN === 'string' && typeof p.priceOriginal === 'string' &&
     Number.isFinite(p.priceMonthlyCNY) && /^https:\/\//i.test(p.affiliateLink))
-  return { plans: valid, checked: new Date().toISOString().slice(0, 10) }
+    .map((p: Plan) => ({ ...p, inStock: typeof p.inStock === 'boolean' ? p.inStock : null }))
+  const checked = [updatedAt, ...valid.map(p => p.checkedAt)]
+    .find(t => typeof t === 'string' && !Number.isNaN(Date.parse(t))) ?? null
+  return { plans: valid, checked }
 }
 
 function ServerCamp() {
-  const { data } = useSWR('https://mlnay-vps-monitor.marshaveyang.workers.dev/api/vps', load, { refreshInterval: 1800000 })
+  const { data, error } = useSWR('https://mlnay-vps-monitor.marshaveyang.workers.dev/api/vps', load, { refreshInterval: 1800000 })
   const feed = data ?? fallback
+  const checkedText = data?.checked
+    ? new Date(data.checked).toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai', hour12: false, month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' })
+    : null
+  const stockNote = data
+    ? `每 30 分钟检查一次${checkedText ? `，最近检查 ${checkedText}` : ''}；库存、续费价与最终费用以商家结算页为准。`
+    : `${error ? '库存未知' : '查询中'}，价格为 ${fallback.checked} 快照；库存、续费价与最终费用以商家结算页为准。`
   const selected = picks.flatMap(([provider, name]) =>
     feed.plans.find(p => p.providerCN === provider && p.planName === name) ?? [])
   return (
@@ -228,16 +237,16 @@ function ServerCamp() {
           <TextCard key={p.providerCN}
             label={`服务器 · ${p.providerCN}`}
             title={p.planName}
-            desc={p.locationCN}
+            desc={p.cpu && p.ram ? `${p.locationCN} · ${p.cpu}C/${p.ram}` : p.locationCN}
             href={p.affiliateLink}
-            status={{ text: p.inStock ? '有货' : '缺货', out: !p.inStock }}
-            dim={!p.inStock}
+            status={{ text: data ? (p.inStock ? '有货' : p.inStock === false ? '缺货' : '库存未知') : error ? '库存未知' : '查询中', out: !!data && p.inStock === false }}
+            dim={!!data && p.inStock === false}
             metaLeft={<><span className="price num">{p.priceOriginal}</span> 约 ¥{Math.round(p.priceMonthlyCNY)}/月</>}
             go={`去 ${p.providerCN} 官网`} />
         ))}
       </div>
-      <p className="fine">核价 {feed.checked} · 续费与库存以官网为准</p>
-      <p className="fine">含推荐链接，价格不变。</p>
+      <p className="fine">{stockNote}</p>
+      <p className="fine">含推荐链接，通过链接购买本站可能获得佣金，价格以商家结算页为准。</p>
       <Out href={vps} className="btn primary">监控 VPS 库存<ArrowRight /></Out>
       <p className="btn-note">热门套餐经常缺货，慕岚奈做了库存监控。</p>
       <ul className="rows">
@@ -411,7 +420,7 @@ export default function Home() {
             <BrandRow name="Club SIM" desc="香港保号 · 年费低"
               href="https://www.clubsim.com.hk/" />
           </div>
-          <p className="fine">ENC 含推荐链接，价格不变。</p>
+          <p className="fine">ENC 含推荐链接，通过链接购买本站可能获得佣金，价格以商家结算页为准。</p>
           <ul className="rows">
             <ArticleRow tag="配套手记" title={camp3Note.title} sub="YANG" href={camp3Note.href} />
             {camp3Baselines.map(a => (
@@ -436,7 +445,7 @@ export default function Home() {
         </Camp>
 
         <Camp id="camp5" no="五号" alt="3000" name="绿卡"
-          reason="手机号、银行卡、社交账号、服务器都有了，就可以申请身份。">
+          reason="这一站记录我了解海外身份与居住选择的过程，前面几站是我的个人准备路线。">
           <div className="cards">
             <TextCard label="身份 · 绿卡" title="没来呢" desc="这一站还没建好——先把前面四站搭起来。" dim />
           </div>
