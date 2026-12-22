@@ -5,7 +5,7 @@ import {
   ArrowRight, ArrowUpRight, BookOpen, ChevronRight, Flag, Layers, Moon, Mountain, Route, Sun, Wrench,
 } from 'lucide-react'
 import {
-  blog, camp1Baseline, camp1Note, camp3Baselines, camp3Note, camp4Baselines, camp4Note,
+  blog, camp1Baseline, camp1Note, camp2Baselines, camp2Note, camp3Baselines, camp3Note, camp4Baselines, camp4Note,
   fallbackBaselines, fallbackNotes, loadLatestArticles, vps, x,
 } from '@/lib/catalog'
 
@@ -412,8 +412,10 @@ export default function Home() {
           <Out href={x} className="btn primary">免费 X 工具<ArrowRight /></Out>
           <p className="btn-note">工具免费、无需登录，慕岚奈自己也在用。</p>
           <ul className="rows">
-            <PendingRow tag="配套手记" title="X 平台手记" />
-            <PendingRow tag="配套基线" title="X 平台基线文档" />
+            <ArticleRow tag="配套手记" title={camp2Note.title} sub="YANG" href={camp2Note.href} />
+            {camp2Baselines.map(a => (
+              <ArticleRow key={a.href} tag="配套基线" title={a.title} sub="Muse" href={a.href} />
+            ))}
           </ul>
           <Faq items={faqs.camp2} />
         </Camp>
