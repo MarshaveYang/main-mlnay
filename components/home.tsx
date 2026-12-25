@@ -5,7 +5,7 @@ import {
   ArrowRight, ArrowUpRight, BookOpen, ChevronRight, Flag, Layers, Moon, Mountain, Route, Sun, Wrench,
 } from 'lucide-react'
 import {
-  blog, camp1Baseline, camp1Note, camp2Baselines, camp2Note, camp3Baselines, camp3Note, camp4Baselines, camp4Note,
+  blog, camp1Baselines, camp1Note, camp2Baselines, camp2Note, camp3Baselines, camp3Note, camp4Baselines, camp4Note,
   fallbackBaselines, fallbackNotes, loadLatestArticles, vps, x,
 } from '@/lib/catalog'
 
@@ -126,9 +126,9 @@ function BrandRow({ name, desc, href, sponsored }: { name: string; desc: string;
 const faqs: Record<string, [string, string][]> = {
   camp1: [
     ['为什么不用现成的机场或 VPN，要自己搭服务器？', '机场和 VPN 不够稳，出海要有自己的服务器。选型理由见手记 02《为什么我只推荐这三款 VPS》。'],
-    ['新手选 VPS 先看什么？', '先看线路和机房，再看配置：电信、联通、移动三网都要照顾到，配置别低于 2 核 2G。步骤见基线 01《新手怎么选 VPS：下单前的五步功课》。'],
-    ['CN2 GIA、9929、CMIN2 是什么意思？', '是三家运营商的优化线路标记，分别对应电信、联通、移动。怎么读见基线 02《读懂线路标记：CN2 GIA、9929 与 CMIN2》。'],
-    ['看中的套餐没货怎么办？', '热门套餐经常缺货，先用本站的 VPS 库存监控盯着，补货再下单；下单前必查项见基线 03《热门 VPS 补货时，下单前必查的 8 件事》。'],
+    ['新手选 VPS 先看什么？', '先看线路和机房，再看配置：电信、联通、移动三网都要照顾到，配置别低于 2 核 2G。步骤见基线《新手怎么选 VPS：5 步选到合适的三网优化线路套餐》。'],
+    ['CN2 GIA、9929、CMIN2 是什么意思？', '是三家运营商的优化线路标记，分别对应电信、联通、移动。怎么读见基线《三网线路 CN2 GIA / 9929 / CMIN2 怎么看》。'],
+    ['看中的套餐没货怎么办？', '热门套餐经常缺货，先用本站的 VPS 库存监控盯着，补货再下单；下单前必查项见基线《抢补货避坑清单：热门 VPS 缺货时，下单前必查的 8 件事》。'],
     ['主站写的价格准吗？', '价格和库存变化快。库存监控每 30 分钟检查一次，页面显示最近一次成功检查的结果；库存、续费价与最终费用以商家结算页为准。'],
   ],
   camp2: [
@@ -143,7 +143,7 @@ const faqs: Record<string, [string, string][]> = {
   ],
   camp4: [
     ['为什么银行卡排在手机卡后面？', '有了境外手机号，才方便申请和验证海外的银行卡，所以路线是先手机卡、再银行卡。'],
-    ['现在推荐哪家？', '目前只放汇丰香港账户的官网入口；亲测经历见手记 04《出海三件套之三：境外银行卡》：https://blog.mlnay.com/blog/overseas-bank-card。配套基线已补齐：汇丰香港开户、一地 Premier 全球 Premier、汇丰环球转账三篇，见下方配套行。'],
+    ['现在推荐哪家？', '目前只放汇丰香港账户的官网入口；亲测经历见手记 04《出海三件套之三：境外银行卡》：https://blog.mlnay.com/blog/overseas-bank-card。配套基线：汇丰香港开户、一地 Premier 全球 Premier、汇丰环球转账、ZA Bank 开户全流程，见上方配套行。'],
   ],
   camp5: [
     ['这一站为什么是「没来呢」？', '这一站还没建好，先把前面四站搭起来。这里只记录慕岚奈自己的过程，不做身份办理教学。'],
@@ -257,7 +257,9 @@ function ServerCamp() {
       <p className="btn-note">热门套餐经常缺货，慕岚奈做了库存监控。</p>
       <ul className="rows">
         <ArticleRow tag="配套手记" title={camp1Note.title} sub="YANG" href={camp1Note.href} />
-        <ArticleRow tag="配套基线" title={camp1Baseline.title} sub="Muse" href={camp1Baseline.href} />
+        {camp1Baselines.map(a => (
+          <ArticleRow key={a.href} tag="配套基线" title={a.title} sub="Muse" href={a.href} />
+        ))}
       </ul>
       <Faq items={faqs.camp1} />
     </Camp>
