@@ -12,9 +12,9 @@ export const fallbackNotes: Article[] = [
   { tag: '手记 04', title: '出海三件套之三：境外银行卡', href: blog + '/blog/overseas-bank-card' },
 ]
 export const fallbackBaselines: Article[] = [
-  { tag: '基线', title: '香港手机号三种配置：接码保号、主力日常、三地流量', href: blog + '/blog/hong-kong-phone-number-options' },
-  { tag: '基线', title: 'ZA Bank 开户全流程：访港旅客用内地身份证怎么开', href: blog + '/blog/za-bank-account-opening-guide' },
-  { tag: '基线', title: 'X 视频下载、AI 改写、海报与水印：x.mlnay.com 工具怎么用', href: blog + '/blog/x-tools-video-ai-rewrite-guide' },
+  { tag: '基线', title: 'Ultra Mobile PayGo 紫卡保号：3 美元钱包模式与 60 天红线', href: blog + '/blog/ultra-mobile-paygo-keep-number-guide' },
+  { tag: '基线', title: 'Tello 保美国号：5 美元月套餐、Wi-Fi Calling 与 90 天红线', href: blog + '/blog/tello-us-number-keep-guide' },
+  { tag: '基线', title: 'X 新号被锁定或限流后怎么恢复：先分清状态，再走官方路径', href: blog + '/blog/x-account-locked-limited-recovery-guide' },
 ]
 
 // 营地配套：固定链接，不随知识库最新列表变化
@@ -31,6 +31,7 @@ export const camp2Baselines: Article[] = [
   { tag: '配套基线', title: 'X 蓝 V 值不值得充：三档价格、收益门槛与地区名单', href: blog + '/blog/x-blue-check-worth-it' },
   { tag: '配套基线', title: 'X 账号速览与限流检查：x.mlnay.com 两个工具怎么用、结果怎么看', href: blog + '/blog/x-account-overview-shadowban-check' },
   { tag: '配套基线', title: 'X 视频下载与 AI 改写工具', href: blog + '/blog/x-tools-video-ai-rewrite-guide' },
+  { tag: '配套基线', title: 'X 新号被锁定或限流后怎么恢复', href: blog + '/blog/x-account-locked-limited-recovery-guide' },
 ]
 export const camp3Note: Article = { tag: '配套手记', title: '出海三件套之二：境外手机号', href: blog + '/blog/overseas-phone-number' }
 export const camp3Baselines: Article[] = [
@@ -39,6 +40,9 @@ export const camp3Baselines: Article[] = [
   { tag: '配套基线', title: '香港手机号三种配置', href: blog + '/blog/hong-kong-phone-number-options' },
   { tag: '配套基线', title: 'eSKIMO 免费 eSIM 点火', href: blog + '/blog/eskimo-free-esim-ignite-pixel' },
   { tag: '配套基线', title: 'Wi-Fi Calling 不用连 Wi-Fi', href: blog + '/blog/wifi-calling-without-wifi' },
+  { tag: '配套基线', title: 'giffgaff 保号：6 个月一次动作，收短信不算数', href: blog + '/blog/giffgaff-keep-number-guide' },
+  { tag: '配套基线', title: 'Tello 保美国号：5 美元月套餐、Wi-Fi Calling 与 90 天红线', href: blog + '/blog/tello-us-number-keep-guide' },
+  { tag: '配套基线', title: 'Ultra Mobile PayGo 紫卡保号：3 美元钱包模式与 60 天红线', href: blog + '/blog/ultra-mobile-paygo-keep-number-guide' },
 ]
 export const camp4Note: Article = { tag: '配套手记', title: '出海三件套之三：境外银行卡', href: blog + '/blog/overseas-bank-card' }
 export const camp4Baselines: Article[] = [
