@@ -193,8 +193,9 @@ function Camp({ id, no, alt, name, reason, children }: {
 type Plan = { providerCN: string; planName: string; locationCN: string; priceOriginal: string; priceMonthlyCNY: number; affiliateLink: string; inStock: boolean | null; cpu?: number; ram?: string; checkedAt?: string }
 type Feed = { plans: Plan[]; checked: string | null }
 const picks: [string, string][] = [['搬瓦工', 'E-Commerce VPS · 3C/2G/40G'], ['DMIT', 'LAX.AS3.Pro.Pocket'], ['V.PS', 'San Jose Essential']]
+// 兜底快照：2026-12-28 对照库存监控 feed 核实，三款原始价与折合人民币未变
 const fallback: Feed = {
-  checked: '2026-12-07',
+  checked: '2026-12-28',
   plans: ([
     ['搬瓦工', 'E-Commerce VPS · 3C/2G/40G', '多机房', '$89.99/季', 200.1, 'https://bwh81.net/aff.php?aff=85847&pid=88', 3, '2G'],
     ['DMIT', 'LAX.AS3.Pro.Pocket', '美国-洛杉矶', '$17.90/月', 119.4, 'https://www.dmit.io/aff.php?aff=30071&pid=254', 2, '2G'],
