@@ -12,9 +12,9 @@ export const fallbackNotes: Article[] = [
   { tag: '手记 04', title: '出海三件套之三：境外银行卡', href: blog + '/blog/overseas-bank-card' },
 ]
 export const fallbackBaselines: Article[] = [
+  { tag: '基线', title: 'Google Voice 美国号：免费但只限美国，3 个月不用会被回收', href: blog + '/blog/google-voice-us-number-guide' },
   { tag: '基线', title: 'VPN by Google 资格核查：机型、账号地区与不支持的情况', href: blog + '/blog/vpn-by-google-eligibility-guide' },
   { tag: '基线', title: 'Ultra Mobile PayGo 紫卡保号：3 美元钱包模式与 60 天红线', href: blog + '/blog/ultra-mobile-paygo-keep-number-guide' },
-  { tag: '基线', title: 'Tello 保美国号：5 美元月套餐、Wi-Fi Calling 与 90 天红线', href: blog + '/blog/tello-us-number-keep-guide' },
 ]
 
 // 营地配套：固定链接，不随知识库最新列表变化
@@ -57,10 +57,11 @@ type Parsed = Article & { category: string; date: string; order: number; idx: nu
 // 知识库自动跟随博客：拉 blog.mlnay.com 首页内嵌的文章数据（标题/ slug /日期/分类/手记序号）。
 // 不再直连 GitHub API：未登录 API 按 IP 限流（60 次/小时）且国内访问不稳，
 // 一旦 403/超时就整批回退到旧快照，新手记长期刷不出来（2026-12-22 实查）。
-// 博客 public/_headers 对 https://mlnay.com 开放 CORS（Access-Control-Allow-Origin），
+// 博客 public/_headers 开放 CORS（Access-Control-Allow-Origin: *，公开只读数据，
+// 覆盖 mlnay.com / www.mlnay.com / Pages 预览域，单值 ACAO 只写 apex 时 www 会被拦），
 // 与博客同源更新，文章一上线这里就能跟上；该头缺失时 fetch 被浏览器拦截、只显示快照回退。
 export async function loadLatestArticles(): Promise<LatestArticles> {
-  const r = await fetch(blog + '/', { signal: AbortSignal.timeout(10000) })
+  const r = await fetch(blog + '/', { signal: AbortSignal.timeout(15000), cache: 'no-store' })
   if (!r.ok) throw Error()
   const html = await r.text()
   const re = /\\"title\\":\\"((?:[^"\\]|\\.)*?)\\",(?:\\"seoTitle\\":\\"(?:[^"\\]|\\.)*?\\",)?\\"slug\\":\\"([a-z0-9-]+)\\",\\"date\\":\\"([0-9-]+)\\",\\"description\\":\\"(?:[^"\\]|\\.)*?\\",\\"category\\":\\"(实战手记|基线文档)\\"[\s\S]*?\\"order\\":(\d+|\\"\$undefined\\")/g
